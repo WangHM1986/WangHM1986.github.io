@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-title-zh="Bonny｜一个人，一支 AI 团队" data-title-en="Bonny | One person. A whole AI team.">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bonny｜一个人，一支 AI 团队</title>
+<meta name="description" content="Bonny 住在 Mac 菜单栏里：Claude 出方案，Grok Build、Codex、Antigravity 去执行，它们自己交接，你只管拍板。内测即将开放。">
+<meta name="theme-color" content="#0A0A0B">
+<!-- 分享信息：链接被发到社交平台或聊天软件时显示的标题和简介。 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bonny">
+<meta property="og:title" content="Bonny｜一个人，一支 AI 团队">
+<meta property="og:description" content="Claude 出方案，Grok Build 等 AI 去执行，它们自己交接，你只管拍板。One person. A whole AI team, in your Mac menu bar.">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bonny｜一个人，一支 AI 团队">
+<meta name="twitter:description" content="One person. A whole AI team, in your Mac menu bar. 一个人，一支 AI 团队。">
+<!-- ▼▼ 分享封面位 ▼▼
+     分享封面图已经做好，文件名是 og-cover.png（1200×630）。社交平台只认放在网上的图片网址，所以它没法嵌进这个文件里。
+     网站上线后，把 og-cover.png 和 index.html 放在同一个目录，把下面四行里的“你的域名”换成真实域名，再把这四行挪到这段注释外面：
+     <meta property="og:url" content="https://你的域名/">
+     <meta property="og:image" content="https://你的域名/og-cover.png">
+     <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+     <meta name="twitter:image" content="https://你的域名/og-cover.png">
+     ▲▲ 分享封面位 ▲▲ -->
+<script>
+/* 语言：网址带 ?lang=en 或 ?lang=zh 时照办；否则用上次的选择；都没有就看浏览器语言，中文环境显示中文，其他显示英文。 */
+(function(){var l=null,m=/[?&]lang=(en|zh)\b/.exec(location.search);if(m)l=m[1];
+if(!l){try{l=localStorage.getItem('bonny-lang')}catch(e){}}
+if(l!=='en'&&l!=='zh'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'zh';l=/^zh\b/i.test(n)?'zh':'en';}
+if(l==='en')document.documentElement.lang='en';})();
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230A0A0B'/%3E%3Crect x='6' y='13' width='20' height='6' rx='3' fill='%23FFB000' transform='rotate(-24 16 16)'/%3E%3C/svg%3E">
+<style>
+:root{
+  /* 版式：简洁而高级。只用黑白灰，一套无衬线字体，大字、留白、细线。
+     琥珀色全页只属于两样东西：接力棒，和“拍板”这个键。
+     光只有一束，从正上方来：每件实物上沿亮一线，下面一层柔影；开场、按键、结尾三处各有一片很淡的顶光。
+     背景上有一层极细的颗粒（--grain），让大片的暗色不发死、渐变不起条纹。 */
+  --bg:#0A0A0B;
+  --s1:#131314;
+  --s2:#1C1C1E;
+  --ink:#F5F5F7;
+  --ink2:#A1A1A6;
+  --muted:#86868B;
+  --line:rgba(255,255,255,.08);
+  --line2:rgba(255,255,255,.16);
+  --amber:#FFB000;
+  --amber-edge:#A86F00;
+  --on-amber:#1A1200;
+  --g:clamp(1.25rem,4vw,2.5rem);
+  --sec:clamp(5.5rem,12vw,10rem);
+  --gap:clamp(3rem,6vw,5rem);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.25,.1,.25,1);
+  --out:cubic-bezier(.16,1,.3,1);
+  --rim:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.07) 42%,rgba(255,255,255,.04));
+  --grain:url(data:image/png;base64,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);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background-color:var(--bg);background-image:var(--grain);background-size:64px 64px;color:var(--ink);font-family:var(--font);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+::selection{background:rgba(255,176,0,.32);color:#fff}
+.wrap{width:100%;max-width:72rem;margin-left:auto;margin-right:auto;padding-left:var(--g);padding-right:var(--g)}
+h1,h2,h3{font-weight:600;text-wrap:balance;text-rendering:optimizeLegibility}
+.sub,.lede,.beta-p,.fig,.legs p,.wl-note{text-wrap:balance}
+.ph{display:inline-block}
+/* 中英文：中文写在 .zh，英文写在 .en，按 html 的 lang 只显示一种。 */
+html[lang="en"] .zh{display:none!important}
+html:not([lang="en"]) .en{display:none!important}
+html[lang="en"] h1,html[lang="en"] h2{letter-spacing:-.022em}
+/* 每一屏同一个节奏：小标签、大标题、一句说明、一件实物，全部居中。 */
+section{position:relative}
+.pad{padding-top:var(--sec);padding-bottom:var(--sec);text-align:center}
+h2{font-size:3.25rem;font-size:clamp(2.125rem,5.4vw,4.5rem);line-height:1.14}
+html[lang="en"] h2{font-size:3rem;font-size:clamp(2rem,4.8vw,4rem);line-height:1.08}
+.eye{margin-bottom:1rem;font-size:1.0625rem;font-weight:600;line-height:1.3;color:var(--muted)}
+.lede{margin:1.25rem auto 0;max-width:30em;font-size:1.2rem;font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.55;color:var(--ink2)}
+.fig{margin-top:1.5rem;font-size:.8125rem;line-height:1.5;color:var(--muted);text-align:center}
+.band{position:relative;text-align:center}
+.band::before,.band::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16) 20%,rgba(255,255,255,.16) 80%,rgba(255,255,255,0))}
+.band::before{top:0}
+.band::after{bottom:0}
+
+/* 顶栏：一条浮在页面上的磨砂胶囊 */
+.nav{position:sticky;top:.75rem;z-index:50;margin-top:.75rem;padding:0 var(--g);pointer-events:none}
+.nav .nav-in{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;max-width:46rem;height:3.25rem;padding:0 .5rem 0 1.25rem;border-radius:99px;border:1px solid rgba(255,255,255,.1);background:rgba(22,22,24,.66);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 1.25rem 2.5rem -1.25rem rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08)}
+.logo{display:inline-block;font-size:1.1875rem;font-weight:600;line-height:1;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.baton{display:inline-block;vertical-align:middle;position:relative;top:-.06em;width:1.25rem;height:.4rem;margin-right:.55rem;border-radius:.2rem;background:var(--amber);transform:rotate(-24deg)}
+.nav-r{white-space:nowrap}
+.lang{display:inline-block;vertical-align:middle;margin-right:.25rem;padding:.6rem .7rem;border:0;border-radius:99px;background:none;font-size:.8125rem;font-weight:500;line-height:1;color:var(--ink2);cursor:pointer;transition:color .2s}
+.lang:hover{color:var(--ink)}
+.pill{display:inline-block;vertical-align:middle;white-space:nowrap;padding:.65rem 1rem;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.06);font-size:.8125rem;font-weight:500;line-height:1;text-decoration:none;transition:background .3s var(--ease)}
+.pill:hover{background:rgba(255,255,255,.14)}
+
+/* 开场 */
+.hero{padding-top:5rem;padding-top:clamp(4rem,8vw,6.5rem);padding-bottom:var(--sec)}
+/* 开场的顶光：一片很淡的白，从页面正上方照下来，落在标题和下面那块屏上。 */
+.hero::before{content:"";position:absolute;left:0;right:0;top:-4.5rem;height:62rem;pointer-events:none;background-image:radial-gradient(ellipse 62% 54% at 50% 0%,rgba(255,255,255,.11),rgba(255,255,255,.07) 22%,rgba(255,255,255,.035) 46%,rgba(255,255,255,.012) 62%,rgba(255,255,255,0) 78%)}
+.hero > .wrap{position:relative}
+.hero-in{text-align:center}
+.kick{display:inline-block;padding:.55rem 1rem;border-radius:99px;border:1px solid var(--line2);background:rgba(255,255,255,.04);font-size:.875rem;font-weight:500;line-height:1;color:var(--ink2)}
+h1{margin-top:1.75rem;font-size:6.5rem;font-size:clamp(3rem,8.6vw,7.75rem);line-height:1.08}
+h1 .ph{display:block}
+html[lang="en"] h1{font-size:5.75rem;font-size:clamp(2.75rem,7.4vw,6.75rem);line-height:1;letter-spacing:-.035em}
+.sub{margin:1.75rem auto 0;max-width:36em;font-size:1.25rem;font-size:clamp(1.0625rem,1.7vw,1.375rem);line-height:1.55;color:var(--ink2)}
+.sub .ln{display:block}
+html[lang="en"] .sub{max-width:41em}
+html[lang="en"] .lede,html[lang="en"] .beta-p{max-width:38em}
+.sub b{color:var(--ink);font-weight:500}
+.cta{display:inline-block;white-space:nowrap;margin-top:2.25rem;padding:1rem 1.6rem;border-radius:99px;background:linear-gradient(180deg,#FFFFFF,#E2E2E7);color:#0A0A0B;font-size:1.0625rem;font-weight:600;line-height:1;text-decoration:none;box-shadow:0 1rem 2rem -.75rem rgba(0,0,0,.8),inset 0 1px 0 #FFFFFF;transition:transform .35s var(--out),box-shadow .35s var(--out)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 1.5rem 2.5rem -1rem rgba(0,0,0,.85),inset 0 1px 0 #FFFFFF}
+.cta:active{transform:none}
+.cta svg{display:inline-block;vertical-align:-.1em;width:.9rem;height:.9rem;margin-left:.5rem;transition:transform .35s var(--out)}
+.cta:hover svg{transform:translateX(3px)}
+/* 进场：开场的几样东西依次浮上来，只在打开页面时放一次。 */
+@keyframes enter{from{opacity:0;transform:translateY(1.5rem)}to{opacity:1;transform:none}}
+.hero-in > *{animation:enter 1.1s var(--out) backwards}
+.hero-in > h1{animation-delay:.08s}
+.hero-in > .sub{animation-delay:.2s}
+.hero-in > .cta{animation-delay:.3s}
+.film-wrap{animation:enter 1.4s var(--out) .42s backwards}
+
+/* 演示动画（影片）：一块石墨色的屏，细边，顶上一线高光，底下一层柔和的影子。里面的尺寸都用 em，1em 等于画面宽度的 1%。 */
+.film-wrap{margin-top:var(--gap)}
+.film{position:relative;margin:0 auto;container-type:inline-size}
+.film-stage{
+  position:relative;height:0;padding-top:56.25%;overflow:hidden;border-radius:1.75rem;
+  border:1px solid transparent;
+  background:radial-gradient(ellipse 72% 58% at 50% 0%,rgba(255,255,255,.065),rgba(255,255,255,0) 72%) padding-box,linear-gradient(180deg,#19191B 0%,#0C0C0D 100%) padding-box,var(--rim) border-box;
+  box-shadow:0 0 0 1px rgba(0,0,0,.55),0 2.5rem 5rem -2rem rgba(0,0,0,.9),0 6rem 9rem -5rem rgba(0,0,0,.85);
+  font-size:.67rem;font-size:min(calc((100vw - 2 * var(--g)) / 100),.67rem);font-size:1cqw;
+}
+.f-mb{position:absolute;top:0;left:0;right:0;height:3.2em;display:flex;align-items:center;padding:0 1.8em;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));border-bottom:1px solid var(--line);z-index:3}
+.f-mb i{display:block;width:2.8em;height:.5em;margin-right:1.3em;border-radius:.25em;background:rgba(255,255,255,.14)}
+.f-mb i.s{width:1.2em;margin-right:1.1em}
+.f-mb .sp{flex:1}
+.f-mb .bn{display:flex;align-items:center;justify-content:center;width:2.6em;height:2em;margin-right:1.1em;border-radius:.5em;background:rgba(255,255,255,.1)}
+.f-mb .bn b{display:block;width:1.4em;height:.44em;border-radius:.22em;background:var(--amber);transform:rotate(-24deg)}
+.f-mb .ck{font-size:1.15em;font-weight:500;line-height:1;color:rgba(245,245,247,.6);font-variant-numeric:tabular-nums}
+.f-tag{position:absolute;right:1.8em;bottom:1.6em;z-index:3;font-size:1.05em;font-weight:500;line-height:1;color:rgba(245,245,247,.45)}
+.sc{position:absolute;top:3.2em;left:0;right:0;bottom:0;padding:0 6em 15em;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .8s var(--ease),visibility 0s linear .8s}
+.film[data-scene="1"] .sc1,.film[data-scene="2"] .sc2,.film[data-scene="3"] .sc3,.film[data-scene="4"] .sc4{opacity:1;visibility:visible;transition:opacity .8s var(--ease),visibility 0s}
+.capn{position:absolute;left:0;right:0;bottom:4.6em;text-align:center}
+.capn small{display:block;font-size:1.25em;font-weight:600;line-height:1;color:var(--muted)}
+.capn b{display:block;margin-top:.3em;font-size:4.2em;font-weight:600;line-height:1.15}
+html[lang="en"] .capn b{font-size:3.9em;letter-spacing:-.02em}
+/* 动作只有两种：淡入，和很小的位移。都慢，都缓。 */
+@keyframes cap{from{opacity:0;transform:translateY(.8em)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(1.2em)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeout{from{opacity:1}to{opacity:0}}
+.film[data-scene="1"] .sc1 .capn,.film[data-scene="2"] .sc2 .capn,.film[data-scene="3"] .sc3 .capn,.film[data-scene="4"] .sc4 .capn{animation:cap .9s var(--ease) .3s both}
+
+/* 第一幕：交代 */
+.cmd{display:flex;align-items:center;width:60em;height:9.2em;padding:0 2.2em;border-radius:2.4em;border:1px solid transparent;background:linear-gradient(180deg,#27272A,#19191B) padding-box,var(--rim) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2.4em 4em -1.6em rgba(0,0,0,.9)}
+.cmd-ico{flex:none;display:flex;align-items:center;justify-content:center;width:4.6em;height:4.6em;margin-right:1.8em;border-radius:1.3em;background:#0A0A0B;border:1px solid var(--line)}
+.cmd-ico i{display:block;width:2.4em;height:.76em;border-radius:.38em;background:var(--amber);transform:rotate(-24deg)}
+.cmd-txt{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-align:left}
+.typed{display:inline-block;vertical-align:middle;width:9.2em;overflow:hidden;white-space:nowrap;font-size:3em;font-weight:500;line-height:1.5;border-right:.06em solid var(--ink)}
+.typed.en{width:22ch;font-family:var(--mono);font-size:2.6em;font-weight:400}
+.cmd-key{flex:none;display:flex;align-items:center;justify-content:center;width:4.2em;height:4.2em;margin-left:1.6em;border-radius:1em;background:linear-gradient(180deg,#3A3A3C,#2C2C2E);box-shadow:0 .28em 0 #0A0A0B,inset 0 1px 0 rgba(255,255,255,.12)}
+.cmd-key b{font-size:1.9em;font-weight:500;line-height:1;color:var(--ink2)}
+@keyframes type{from{width:0}to{width:9.2em}}
+@keyframes type-en{from{width:0}to{width:22ch}}
+@keyframes caret{0%,100%{border-right-color:#F5F5F7}50%{border-right-color:rgba(245,245,247,0)}}
+@keyframes tap{0%,100%{transform:none;box-shadow:0 .28em 0 #0A0A0B,inset 0 1px 0 rgba(255,255,255,.12)}50%{transform:translateY(.2em);box-shadow:0 .08em 0 #0A0A0B,inset 0 1px 0 rgba(255,255,255,.12)}}
+.film[data-scene="1"] .sc1 .cmd{animation:rise .9s var(--ease) both}
+.film[data-scene="1"] .sc1 .typed{animation:type 1.5s steps(9,end) .9s both,caret 1s step-end infinite}
+.film[data-scene="1"] .sc1 .typed.en{animation:type-en 1.7s steps(22,end) .9s both,caret 1s step-end infinite}
+.film[data-scene="1"] .sc1 .cmd-key{animation:tap .5s var(--ease) 2.9s both}
+
+/* 第二幕：接力。棒子到了谁手里，谁的卡片亮一圈细的琥珀边。 */
+.rl{position:relative;display:flex;text-align:left}
+.rl-track{position:absolute;left:-8em;right:-8em;top:50%;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.16) 12%,rgba(255,255,255,.16) 88%,rgba(255,255,255,0))}
+.rl-baton{position:absolute;left:0;top:50%;width:3.6em;height:.7em;margin-top:-.35em;border-radius:.35em;background:var(--amber);opacity:0}
+.stn{position:relative;z-index:1;width:25em;margin-right:5em;padding:2.2em 2.2em 2.3em;border-radius:1.8em;background-color:#19191B;background-image:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,0) 60%);border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 2em 3.4em -2em rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.07)}
+.stn:last-child{margin-right:0}
+.stn .lg{display:block;font-size:1.15em;font-weight:600;line-height:1;color:var(--muted)}
+.stn .av{display:flex;align-items:center;justify-content:center;width:5em;height:5em;margin-top:1.6em;border-radius:50%;background:linear-gradient(180deg,#363639,#242426);box-shadow:inset 0 1px 0 rgba(255,255,255,.14)}
+.stn .av b{font-size:1.6em;font-weight:600;line-height:1;color:var(--ink2)}
+.stn .nm{display:block;margin-top:.5em;font-size:2.2em;font-weight:600;line-height:1.3}
+.stn .ro{display:block;font-size:1.3em;color:var(--muted);line-height:1.5}
+html[lang="en"] .stn .ro{font-size:1.2em}
+.stn .rl-st{display:block;margin-top:1em;padding-top:.9em;border-top:1px solid var(--line);font-size:1.35em;font-weight:500;line-height:1.4}
+@keyframes baton{
+  0%{transform:translateX(-14em);opacity:0}
+  4%{opacity:1}
+  12%,30%{transform:translateX(10.7em);opacity:1}
+  40%,62%{transform:translateX(40.7em);opacity:1}
+  72%,88%{transform:translateX(70.7em);opacity:1}
+  97%{opacity:1}
+  100%{transform:translateX(96em);opacity:0}
+}
+@keyframes lit{
+  0%{border-color:rgba(255,255,255,.08);background-color:#19191B}
+  14%,78%{border-color:#FFB000;background-color:#1E1E20}
+  100%{border-color:rgba(255,255,255,.16);background-color:#19191B}
+}
+.film[data-scene="2"] .sc2 .rl-baton{animation:baton 7.2s cubic-bezier(.45,0,.25,1) .2s both}
+.film[data-scene="2"] .sc2 .s1{animation:lit 1.8s var(--ease) 1s both}
+.film[data-scene="2"] .sc2 .s2{animation:lit 2.1s var(--ease) 3s both}
+.film[data-scene="2"] .sc2 .s3{animation:lit 1.7s var(--ease) 5.3s both}
+.film[data-scene="2"] .sc2 .s1 .rl-st{animation:fadein .6s var(--ease) 2s both}
+.film[data-scene="2"] .sc2 .s2 .rl-st{animation:fadein .6s var(--ease) 4.4s both}
+.film[data-scene="2"] .sc2 .s3 .rl-st{animation:fadein .6s var(--ease) 6.2s both}
+
+/* 第三幕：额度。快用完的那一环变暗，接手的那一环变成琥珀色。 */
+.rg{position:relative;display:flex}
+.rg-i{width:17em;margin-right:4em;text-align:center}
+.rg-i:last-child{margin-right:0}
+.rg-ring{position:relative;width:14em;height:14em;margin:0 auto}
+.rg-ring svg{display:block;width:100%;height:100%}
+.rg-ring circle{fill:none;stroke-width:6}
+.rg-ring .t{stroke:#2A2A2D}
+.rg-ring .v{stroke:#E8E8ED;stroke-linecap:round}
+.rg-ring b{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;font-size:3em;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.rg-i .nm{display:block;margin-top:.8em;font-size:1.8em;font-weight:600;line-height:1.3}
+.rg-i .ro{display:block;position:relative;font-size:1.25em;color:var(--muted);line-height:1.5}
+.rg-i.low .v{stroke:#636366}
+.rg-i.low b,.rg-i.low .nm{color:var(--muted)}
+.rg-i.low b.was{color:var(--ink);opacity:0}
+.rg-i.nx .v{stroke:var(--amber)}
+.rg-i.nx .ro .was{position:absolute;left:0;right:0;top:0;opacity:0}
+.rg-i.nx .ro .is{color:var(--amber);font-weight:600}
+@keyframes drain{from{stroke-dasharray:119.4 314.2;stroke:#E8E8ED}to{stroke-dasharray:18.8 314.2;stroke:#636366}}
+@keyframes dim{from{color:#F5F5F7}to{color:#86868B}}
+@keyframes take{from{stroke:#E8E8ED}to{stroke:#FFB000}}
+.film[data-scene="3"] .sc3 .rg-i{animation:rise .9s var(--ease) both}
+.film[data-scene="3"] .sc3 .rg-i:nth-child(2){animation-delay:.08s}
+.film[data-scene="3"] .sc3 .rg-i:nth-child(3){animation-delay:.16s}
+.film[data-scene="3"] .sc3 .rg-i:nth-child(4){animation-delay:.24s}
+.film[data-scene="3"] .sc3 .low .v{animation:drain 1.6s cubic-bezier(.45,0,.25,1) 1.2s both}
+.film[data-scene="3"] .sc3 .low .nm{animation:dim .6s var(--ease) 2.4s both}
+.film[data-scene="3"] .sc3 .low b.was{animation:fadeout .4s var(--ease) 2.1s both}
+.film[data-scene="3"] .sc3 .low b.is{animation:fadein .4s var(--ease) 2.4s both}
+.film[data-scene="3"] .sc3 .nx .v{animation:take .8s var(--ease) 3.3s both}
+.film[data-scene="3"] .sc3 .nx .ro .was{animation:fadeout .4s var(--ease) 3.3s both}
+.film[data-scene="3"] .sc3 .nx .ro .is{animation:fadein .5s var(--ease) 3.6s both}
+
+/* 第四幕：拍板。全片唯一的彩色按键。 */
+.ok{position:relative;width:60em}
+.ok-card{position:relative;display:flex;align-items:center;padding:2.4em 2.4em 2.4em 2.8em;border-radius:2.2em;border:1px solid transparent;background:linear-gradient(180deg,#27272A,#19191B) padding-box,var(--rim) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2.4em 4em -1.6em rgba(0,0,0,.9);text-align:left}
+.ok-main{flex:1;min-width:0;position:relative}
+.ok-from{display:flex;align-items:center;font-size:1.25em;font-weight:600;line-height:1;color:var(--muted)}
+.ok-from i{display:block;width:1.5em;height:.46em;margin-right:.7em;border-radius:.23em;background:var(--amber);transform:rotate(-24deg)}
+.ok-q,.ok-done{display:block;margin-top:.5em;font-size:2.7em;font-weight:500;line-height:1.35}
+.ok-done{position:absolute;left:0;bottom:0;opacity:0}
+html[lang="en"] .ok-q,html[lang="en"] .ok-done{font-size:2.4em}
+.ok-btn{flex:none;display:flex;align-items:center;justify-content:center;position:relative;top:-.25em;width:13em;height:6.8em;margin-left:2em;border-radius:1.5em;background:linear-gradient(180deg,#FFC638,#FFB000 52%,#F5A200);box-shadow:0 .5em 0 #A86F00,inset 0 1px 0 rgba(255,255,255,.5)}
+.ok-btn b{font-size:2.9em;font-weight:600;line-height:1;color:var(--on-amber)}
+html[lang="en"] .ok-btn b{font-size:2.3em}
+.ok-cur{position:absolute;right:4.6em;bottom:-.9em;width:3.6em;height:3.6em;z-index:2;opacity:0}
+@keyframes cur{
+  0%{opacity:0;transform:translate(20em,12em)}
+  12%{opacity:1}
+  40%{transform:translate(0,0)}
+  44%{transform:translate(0,0) scale(.9)}
+  50%,82%{opacity:1;transform:translate(0,0)}
+  100%{opacity:0;transform:translate(0,0)}
+}
+@keyframes press{0%,100%{transform:none;box-shadow:0 .5em 0 #A86F00,inset 0 1px 0 rgba(255,255,255,.5)}45%{transform:translateY(.38em);box-shadow:0 .12em 0 #A86F00,inset 0 1px 0 rgba(255,255,255,.5)}}
+.film[data-scene="4"] .sc4 .ok-card{animation:rise .9s var(--ease) both}
+.film[data-scene="4"] .sc4 .ok-cur{animation:cur 5.4s cubic-bezier(.45,0,.25,1) .5s both}
+.film[data-scene="4"] .sc4 .ok-btn{animation:press .5s var(--ease) 2.75s both}
+.film[data-scene="4"] .sc4 .ok-q{animation:fadeout .4s var(--ease) 3.3s forwards}
+.film[data-scene="4"] .sc4 .ok-done{animation:fadein .5s var(--ease) 3.6s forwards}
+
+/* 影片控制条 */
+.film-bar{display:flex;align-items:center;margin-top:1.25rem}
+.f-toggle{flex:none;display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;margin-right:1rem;padding:0;border-radius:50%;border:1px solid var(--line2);background:none;cursor:pointer;transition:background .2s}
+.f-toggle:hover{background:rgba(255,255,255,.08)}
+.f-toggle i{display:block;width:.6rem;height:.7rem;border-left:.19rem solid var(--ink);border-right:.19rem solid var(--ink)}
+.film.paused .f-toggle i{width:0;height:0;margin-left:.16rem;border:0;border-top:.38rem solid transparent;border-bottom:.38rem solid transparent;border-left:.62rem solid var(--ink)}
+.f-segs{flex:1;display:flex;min-width:0}
+.f-segs li{flex:1;min-width:0;margin-right:.5rem}
+.f-segs li:last-child{margin-right:0}
+.f-segs button{display:block;width:100%;padding:.2rem 0 0;border:0;background:none;text-align:left;cursor:pointer;font-size:.8125rem;font-weight:500;line-height:1;color:var(--muted);white-space:nowrap;transition:color .2s}
+.f-segs button:hover,.f-segs li.on button{color:var(--ink)}
+.f-segs button .n{margin-right:.5em;font-variant-numeric:tabular-nums;opacity:.6}
+.f-segs i{display:block;position:relative;height:2px;margin-bottom:.7rem;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.f-segs i::after{content:"";position:absolute;top:0;left:0;bottom:0;width:0;border-radius:2px;background:var(--ink)}
+.f-segs li.done i::after{width:100%}
+.f-segs li.on i::after{width:100%;animation:seg linear both;animation-duration:var(--d,5s)}
+@keyframes seg{from{width:0}to{width:100%}}
+.f-time{flex:none;margin-left:1rem;font-size:.8125rem;font-weight:500;line-height:1;color:var(--muted);font-variant-numeric:tabular-nums}
+.film.paused .film-stage *,.film.paused .film-stage *::after,.film.paused .f-segs i::after{animation-play-state:paused!important}
+.film.still .f-toggle,.film.still .f-time{display:none}
+.film figcaption{margin-top:1rem}
+
+/* 三个数字：数字大而白，单位小而灰，中间用细线隔开。 */
+.proof .band{padding:3.75rem 0;padding:clamp(3rem,6vw,4.75rem) 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);max-width:56rem;margin:0 auto}
+.stats li{position:relative;min-width:0;padding:0 .5rem}
+.stats li + li::before{content:"";position:absolute;left:0;top:8%;bottom:8%;width:1px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.16) 30%,rgba(255,255,255,.16) 70%,rgba(255,255,255,0))}
+.stats b{display:block;font-size:5.5rem;font-size:clamp(2.5rem,9vw,6.5rem);font-weight:600;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats .u{display:block;margin-top:.8rem;font-size:1rem;font-size:clamp(.875rem,1.4vw,1.0625rem);font-weight:500;line-height:1.3;color:var(--muted)}
+.proof .fig{margin-top:2rem}
+
+/* 以前：一排灰色的键，没完没了。 */
+.then h2{color:var(--muted)}
+.keys{position:relative;overflow:hidden;margin-top:var(--gap);padding:.25rem 0 .75rem}
+.keys::before,.keys::after{content:"";position:absolute;top:0;bottom:0;width:18%;z-index:1;pointer-events:none}
+.keys::before{left:0;background:linear-gradient(90deg,#0A0A0B,rgba(10,10,11,0))}
+.keys::after{right:0;background:linear-gradient(270deg,#0A0A0B,rgba(10,10,11,0))}
+.keys-track{display:flex;width:max-content;animation:slide 90s linear infinite}
+.key{flex:none;display:flex;align-items:center;justify-content:center;min-width:4.5rem;height:4.5rem;margin-right:.75rem;padding:0 1.2rem;border-radius:.9rem;background:linear-gradient(180deg,#2A2A2C,#212123);box-shadow:0 .25rem 0 #050506,inset 0 1px 0 rgba(255,255,255,.08);font-size:1.0625rem;font-weight:500;line-height:1;color:var(--ink2);white-space:nowrap}
+.key.w{font-weight:400;color:var(--muted)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 现在：一块石墨色的底座，上面只有一个键。这是全页唯一的彩色实物。 */
+/* 按键这一屏的顶光：落在底座周围的一小片。 */
+.now::before{content:"";position:absolute;left:0;right:0;bottom:0;height:40rem;pointer-events:none;background-image:radial-gradient(ellipse 40% 48% at 50% 56%,rgba(255,255,255,.075),rgba(255,255,255,0) 72%)}
+.now > .wrap{position:relative}
+.keybed{position:relative;display:flex;align-items:center;justify-content:center;width:18rem;height:18rem;margin:var(--gap) auto 0;border-radius:3.6rem;border:1px solid transparent;background:linear-gradient(180deg,#232325,#121213) padding-box,var(--rim) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 3rem 5rem -2rem rgba(0,0,0,.9),0 7rem 8rem -5rem rgba(0,0,0,.8)}
+/* 底座中间凹下去的一块，键就坐在里面。 */
+.keybed::before{content:"";position:absolute;left:50%;top:50%;width:13.5rem;height:13.5rem;margin:-6.75rem 0 0 -6.75rem;border-radius:3rem;background:linear-gradient(180deg,#0A0A0B,#111112);box-shadow:inset 0 .3rem .7rem rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.08)}
+.bigkey{position:relative;display:flex;align-items:center;justify-content:center;width:12rem;height:12rem;margin:-.8rem 0 0;padding:0;border:0;border-radius:2.3rem;background:linear-gradient(180deg,#FFC638 0%,#FFB000 52%,#F5A200 100%);color:var(--on-amber);font-size:3.4rem;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 .8rem 0 #B07400,0 .8rem 0 1px rgba(50,26,0,.6),0 2.2rem 2rem -.7rem rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -.6rem 1rem -.5rem rgba(150,80,0,.4);transition:transform .14s var(--ease),box-shadow .14s var(--ease);-webkit-tap-highlight-color:transparent}
+html[lang="en"] .bigkey{font-size:2rem;letter-spacing:-.01em}
+.bigkey:hover{transform:translateY(.1rem);box-shadow:0 .7rem 0 #B07400,0 .7rem 0 1px rgba(50,26,0,.6),0 2rem 2rem -.7rem rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -.6rem 1rem -.5rem rgba(150,80,0,.4)}
+.bigkey:active{transform:translateY(.62rem);box-shadow:0 .18rem 0 #B07400,0 .18rem 0 1px rgba(50,26,0,.6),0 .7rem .9rem -.4rem rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -.6rem 1rem -.5rem rgba(150,80,0,.4)}
+.bigkey:focus-visible{outline-offset:6px}
+
+/* 接力：一条线，四个站。 */
+.legs-wrap{position:relative;margin-top:var(--gap)}
+.legs{display:grid;grid-template-columns:repeat(4,1fr)}
+.legs-wrap::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.18) 8%,rgba(255,255,255,.18) 92%,rgba(255,255,255,0))}
+.legs-wrap::after{content:"";position:absolute;left:0;top:-.2rem;width:2.5rem;height:.4rem;border-radius:99px;background:var(--amber);animation:run 9s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes run{0%{left:0;opacity:0}6%{opacity:1}94%{opacity:1}100%{left:calc(100% - 2.5rem);opacity:0}}
+.legs li{position:relative;min-width:0;padding:2.5rem .75rem 0}
+.legs li::before{content:"";position:absolute;left:50%;top:-.28rem;width:.56rem;height:.56rem;margin-left:-.28rem;border-radius:50%;background:var(--bg);border:1px solid #6E6E73}
+.legs .num{display:block;font-size:4.5rem;font-size:clamp(3.5rem,7vw,5.5rem);font-weight:300;line-height:1;color:#4A4A4D;font-variant-numeric:tabular-nums}
+.legs .lg{display:block;margin-top:1.25rem;font-size:.875rem;font-weight:600;line-height:1;color:var(--muted)}
+.legs h3{margin-top:.6rem;font-size:1.5rem;font-size:clamp(1.375rem,2.2vw,1.75rem);line-height:1.2}
+.legs p{margin-top:.5rem;font-size:.9375rem;line-height:1.5;color:var(--ink2)}
+.legs li.you .num{color:var(--amber)}
+.legs li.you::before{background:var(--amber);border-color:var(--amber)}
+.legs-foot{margin-top:var(--gap);font-size:1.0625rem;color:var(--ink2)}
+.legs-foot b{color:var(--ink);font-weight:600}
+
+/* 不用盯着：一条通知 */
+.away h2 .dim{display:block;color:var(--muted)}
+.toast{display:flex;align-items:center;width:100%;max-width:27rem;margin:var(--gap) auto 0;padding:1rem 1.1rem;border-radius:1.4rem;border:1px solid transparent;background:linear-gradient(180deg,#28282B,#1A1A1C) padding-box,var(--rim) border-box;text-align:left;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 2rem 3.5rem -1.75rem rgba(0,0,0,.9),0 4rem 5rem -3rem rgba(0,0,0,.8)}
+.toast .ti{flex:none;display:flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;margin-right:.9rem;border-radius:.75rem;background:#0A0A0B;border:1px solid var(--line)}
+.toast .ti i{display:block;width:1.5rem;height:.46rem;border-radius:.2rem;background:var(--amber);transform:rotate(-24deg)}
+.toast .tt{flex:1;min-width:0}
+.toast b{display:block;font-size:.9375rem;font-weight:600;line-height:1.4}
+.toast span.tm{display:block;font-size:.9375rem;line-height:1.4;color:var(--ink2)}
+.toast small{flex:none;margin-left:.8rem;align-self:flex-start;font-size:.75rem;line-height:1.6;color:var(--muted)}
+
+/* 额度看板：一块面板，四行。白条是余量，灰条是快用完，琥珀条是正在接手的那一个。 */
+.board{margin:var(--gap) auto 0;max-width:60rem;padding:.5rem 2rem;padding:.5rem clamp(1.25rem,3vw,2.5rem);border-radius:1.75rem;border:1px solid transparent;background:linear-gradient(180deg,#18181A,#0F0F10) padding-box,var(--rim) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 2.5rem 5rem -2.5rem rgba(0,0,0,.9),0 6rem 8rem -5rem rgba(0,0,0,.8);text-align:left}
+.row{display:grid;grid-template-columns:12rem 1fr 7.5rem 12.5rem;align-items:center;padding:1.5rem 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.b-nm{font-size:1.1875rem;font-weight:600;line-height:1.25}
+.b-nm small{display:block;margin-top:.25rem;font-size:.8125rem;font-weight:400;line-height:1.2;color:var(--muted)}
+.b-bar{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.09);overflow:hidden}
+.b-bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#A9A9AE,#F5F5F7)}
+.b-pct{text-align:right;font-size:2rem;font-size:clamp(1.75rem,3vw,2.375rem);font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.b-pct small{font-size:.5em;font-weight:500;color:var(--muted);margin-left:.12em}
+.b-note{padding-left:2rem;font-size:.875rem;color:var(--ink2)}
+.row.low .b-bar i{background:#636366}
+.row.low .b-nm,.row.low .b-pct{color:var(--muted)}
+.row.took .b-bar i{background:linear-gradient(90deg,#D98E00,#FFB000)}
+.row.took .b-nm small{color:var(--amber);font-weight:500}
+.tag{display:inline-block;margin-right:.5rem;padding:.25rem .55rem;border-radius:99px;border:1px solid var(--line2);font-size:.75rem;font-weight:500;line-height:1;color:var(--ink2)}
+
+/* 还有：一行带过 */
+.also .band{padding:1.75rem 0}
+.also-l{font-size:.9375rem;line-height:2.1;color:var(--ink2)}
+.also-l li{display:inline-block;white-space:nowrap}
+.also-l li::after{content:"";display:inline-block;vertical-align:middle;position:relative;top:-.08em;width:3px;height:3px;margin:0 .9rem;border-radius:50%;background:rgba(255,255,255,.28)}
+.also-l li:last-child::after,.also-l .also-h::after{display:none}
+.also-l .also-h{margin-right:1.25rem;font-weight:600;color:var(--ink)}
+
+/* 作者的话 */
+.why .wrap{max-width:52rem}
+.why .q{font-size:2.5rem;font-size:clamp(1.75rem,4.4vw,3.5rem);font-weight:600;line-height:1.2;text-wrap:balance}
+html[lang="en"] .why .q{font-size:2.25rem;font-size:clamp(1.625rem,3.4vw,2.75rem);line-height:1.15;letter-spacing:-.02em}
+.why .body{margin:2.5rem auto 0;max-width:34em;text-align:left;font-size:1.0625rem;line-height:1.8;color:var(--ink2)}
+.why blockquote p + p{margin-top:1.1em}
+.why footer{margin-top:2.5rem;font-size:.875rem;font-weight:500;color:var(--muted)}
+.why footer::before{content:"";display:block;width:2rem;height:1px;margin:0 auto 1.25rem;background:var(--line2)}
+
+/* 内测：收尾的一块面板，上沿亮一线，顶上再落一片光。 */
+.beta{padding-bottom:4rem;padding-bottom:clamp(3rem,6vw,5rem)}
+.fin{position:relative;padding:5rem var(--g);padding:clamp(3.25rem,8vw,6.5rem) var(--g);border-radius:2.5rem;border:1px solid transparent;background:var(--grain) padding-box,radial-gradient(ellipse 72% 82% at 50% 0%,rgba(255,255,255,.085),rgba(255,255,255,0) 72%) padding-box,linear-gradient(180deg,#161617,#0C0C0D) padding-box,var(--rim) border-box;background-size:64px 64px,auto,auto,auto;box-shadow:0 0 0 1px rgba(0,0,0,.55),0 3rem 6rem -3rem rgba(0,0,0,.9)}
+.fin-ico{display:flex;align-items:center;justify-content:center;width:4.75rem;height:4.75rem;margin:0 auto 2.75rem;border-radius:1.3rem;border:1px solid transparent;background:linear-gradient(180deg,#2B2B2E,#131314) padding-box,var(--rim) border-box;box-shadow:0 0 0 1px rgba(0,0,0,.5),0 1.25rem 2rem -1rem rgba(0,0,0,.9)}
+.fin-ico i{display:block;width:2.5rem;height:.78rem;border-radius:.39rem;background:var(--amber);transform:rotate(-24deg)}
+.beta h2{font-size:3.75rem;font-size:clamp(2.375rem,6.4vw,5.25rem)}
+html[lang="en"] .beta h2{font-size:3.5rem;font-size:clamp(2.25rem,6vw,5rem)}
+.beta-p{margin:1.25rem auto 0;max-width:27em;font-size:1.2rem;font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.55;color:var(--ink2)}
+.wl{margin:2.5rem auto 0;max-width:28rem}
+.wl fieldset{min-width:0;margin:0;padding:0;border:0}
+.wl-row{display:flex;align-items:center;padding:.3rem;border-radius:99px;background:rgba(0,0,0,.35);border:1px solid var(--line2)}
+.wl input{flex:1;min-width:0;width:100%;height:2.75rem;margin:0;padding:0 1.1rem;border:0;border-radius:99px;background:none;font:inherit;font-size:1rem;text-align:left;color:var(--ink);outline:none}
+.wl input::placeholder{color:var(--muted);opacity:1}
+.wl button{flex:none;height:2.75rem;line-height:2.75rem;margin:0;padding:0 1.25rem;border:0;border-radius:99px;background:var(--ink);color:#0A0A0B;font-size:.9375rem;font-weight:500;white-space:nowrap;cursor:pointer}
+.wl input:focus-visible{box-shadow:0 0 0 2px var(--ink)}
+/* 登记框还关着：虚线边，按钮是灰的。 */
+.wl fieldset:disabled .wl-row{border-style:dashed}
+.wl fieldset:disabled input,.wl fieldset:disabled button{cursor:not-allowed}
+.wl fieldset:disabled button{background:rgba(255,255,255,.1);color:var(--muted)}
+.wl-note{margin-top:.9rem;font-size:.8125rem;line-height:1.5;color:var(--muted)}
+.beta .meta{margin-top:2.5rem;font-size:.8125rem;line-height:1.5;color:var(--muted)}
+
+/* 页脚 */
+.foot{position:relative;padding:2rem 0 3rem;font-size:.75rem;line-height:1.6;color:var(--muted)}
+.foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.12) 20%,rgba(255,255,255,.12) 80%,rgba(255,255,255,0))}
+.foot p{max-width:58em}
+.foot p + p{margin-top:.5rem}
+.foot b{font-size:.875rem;font-weight:600;color:var(--ink);margin-right:.6rem}
+
+/* “还有”一行放不下时：三列小表，不带圆点 */
+@media (max-width:74.99rem){
+  .also .wrap{max-width:44rem}
+  .also-l{display:flex;flex-wrap:wrap;line-height:2}
+  .also-l li{flex:0 0 33.33%;max-width:33.33%;white-space:normal}
+  .also-l .also-h{flex:0 0 100%;max-width:100%;margin:0 0 .5rem}
+  .also-l li::after{display:none}
+}
+/* 中等宽度 */
+@media (max-width:63.99rem){
+  .row{grid-template-columns:9rem 1fr 6.5rem 12.5rem}
+  .b-note{padding-left:1.25rem}
+}
+/* 窄屏 */
+@media (max-width:47.99rem){
+  .nav{top:.5rem;margin-top:.5rem}
+  .nav .nav-in{height:3rem;padding:0 .4rem 0 1rem}
+  h1{font-size:12vw}
+  html[lang="en"] h1{font-size:10.2vw}
+  .hero::before{height:44rem;background-image:radial-gradient(ellipse 120% 50% at 50% 0%,rgba(255,255,255,.11),rgba(255,255,255,.07) 22%,rgba(255,255,255,.035) 46%,rgba(255,255,255,.012) 62%,rgba(255,255,255,0) 78%)}
+  html[lang="en"] h2{font-size:8vw}
+  html[lang="en"] .beta h2{font-size:7.6vw}
+  .xs-hide{display:none}
+  .lang{margin-right:.3rem;padding:.5rem .55rem}
+  .film-stage{padding-top:125%;font-size:8px;font-size:calc((100vw - 2 * var(--g)) / 44);font-size:2.2727cqw;border-radius:1.4rem}
+  .f-mb i{display:none}
+  .f-mb i.s{display:block}
+  .sc{padding:0 3em 13em}
+  .capn{bottom:4.8em}
+  .capn b{font-size:3.3em}
+  html[lang="en"] .capn b{font-size:2.9em}
+  .cmd{width:38em;height:7.8em;padding:0 1.4em;border-radius:2em}
+  .cmd-ico{width:3.8em;height:3.8em;margin-right:1.2em;border-radius:1.1em}
+  .cmd-ico i{width:2em;height:.64em}
+  .typed{font-size:2.4em}
+  .typed.en{font-size:1.75em}
+  .cmd-key{width:3.4em;height:3.4em;margin-left:1em}
+  .rl{flex-direction:column;width:38em}
+  .rl-track{left:3.7em;right:auto;top:1em;bottom:1em;width:1px;height:auto;margin:0;background:rgba(255,255,255,.16)}
+  .rl-baton{display:none}
+  .stn{width:auto;margin:0 0 1.4em;padding:1.4em 1.6em 1.5em 7.2em;min-height:7.6em;border-radius:1.5em}
+  .stn:last-child{margin-bottom:0}
+  .stn .lg{position:absolute;right:1.6em;top:1.8em;font-size:1.05em}
+  .stn .av{position:absolute;left:1.5em;top:1.5em;width:4.4em;height:4.4em;margin:0}
+  .stn .nm{margin-top:0;font-size:2em}
+  .stn .ro,html[lang="en"] .stn .ro{font-size:1.2em}
+  .stn .rl-st{margin-top:.5em;padding-top:0;border-top:0;font-size:1.3em}
+  .rg{flex-wrap:wrap;width:36em;justify-content:space-between}
+  .rg-i{width:16em;margin:0 0 3em}
+  .rg-i:nth-child(n+3){margin-bottom:0}
+  .rg-ring{width:9.6em;height:9.6em}
+  .rg-ring b{font-size:2.3em}
+  .rg-i .nm{font-size:1.7em;margin-top:.5em}
+  .rg-i .ro{font-size:1.2em}
+  .ok{width:38em}
+  .ok-card{flex-direction:column;align-items:stretch;padding:2.2em}
+  .ok-q,.ok-done{font-size:2.4em}
+  html[lang="en"] .ok-q,html[lang="en"] .ok-done{font-size:2.1em}
+  .ok-btn{width:auto;height:6.4em;margin:1.8em 0 0}
+  .ok-cur{right:8em;bottom:-.6em}
+  .f-segs button{font-size:.75rem}
+  .f-segs .n{display:none}
+  .f-time{display:none}
+  .key{min-width:3.75rem;height:3.75rem;margin-right:.6rem;font-size:.9375rem}
+  .now::before{height:32rem;background-image:radial-gradient(ellipse 90% 46% at 50% 56%,rgba(255,255,255,.075),rgba(255,255,255,0) 72%)}
+  .keybed{width:13.5rem;height:13.5rem;border-radius:2.7rem}
+  .keybed::before{width:10.2rem;height:10.2rem;margin:-5.1rem 0 0 -5.1rem;border-radius:2.25rem}
+  .bigkey{width:9rem;height:9rem;border-radius:1.7rem;font-size:2.5rem}
+  .fin{border-radius:1.75rem;padding-left:1rem;padding-right:1rem}
+  .fin-ico{width:4rem;height:4rem;border-radius:1.1rem;margin-bottom:1.5rem}
+  .fin-ico i{width:2.1rem;height:.66rem}
+  html[lang="en"] .bigkey{font-size:1.5rem}
+  .legs-wrap::before,.legs-wrap::after{display:none}
+  .legs{grid-template-columns:repeat(2,1fr)}
+  .legs li{padding:1.75rem .5rem 2.25rem;border-top:1px solid var(--line2)}
+  .legs li::before{display:none}
+  .legs li.you{border-top-color:var(--amber)}
+  .row{grid-template-columns:1fr auto;padding:1.25rem 0}
+  .b-nm{grid-column:1;grid-row:1}
+  .b-pct{grid-column:2;grid-row:1}
+  .b-bar{grid-column:1 / 3;grid-row:2;margin-top:.9rem}
+  .b-note{grid-column:1 / 3;grid-row:3;padding-left:0;margin-top:.7rem}
+  .also-l{font-size:.875rem;line-height:1.9}
+  .also-l li{flex:0 0 50%;max-width:50%}
+  .also-l .also-h{flex:0 0 100%;max-width:100%;margin:0 0 .4rem}
+  .wl button{padding:0 1rem}
+  .wl input{padding:0 .9rem}
+}
+@media (max-width:22.49rem){
+  .logo{font-size:1.0625rem}
+  .pill{padding:.6rem .75rem;font-size:.75rem}
+  .lang{margin-right:.1rem}
+  html[lang="en"] .why .q{font-size:1.5rem}
+  .toast{padding:.85rem .9rem}
+  .toast .ti{width:2.5rem;height:2.5rem;margin-right:.7rem}
+  .toast b,.toast span.tm{font-size:.875rem}
+  .lede,.beta-p{font-size:1rem}
+  .beta h2{font-size:10vw}
+  .stats li{padding:0 .2rem}
+  .stats b{font-size:2.125rem}
+}
+/* 往下滚时，内容慢慢浮上来。.rv 这个类只由脚本加上去，脚本没跑时内容照常显示。 */
+.rv{opacity:0;transform:translateY(1.75rem);transition:opacity 1.1s var(--out),transform 1.1s var(--out)}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1!important;transform:none!important}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rl-baton,.ok-cur{display:none}
+  .legs-wrap::after{display:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><i class="baton" aria-hidden="true"></i>Bonny</a>
+    <div class="nav-r">
+      <button type="button" class="lang" id="lang"><span class="zh" lang="en">EN</span><span class="en" lang="zh-CN">中文</span></button>
+      <a class="pill" href="#beta"><span class="zh">内测即将开放</span><span class="en">Beta <span class="xs-hide">opening </span>soon</span></a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap hero-in">
+    <p class="kick"><span class="zh">住在 Mac 菜单栏里</span><span class="en">Lives in your Mac menu bar</span></p>
+    <h1><span class="zh"><span class="ph">一个人，</span><span class="ph">一支 AI 团队。</span></span><span class="en"><span class="ph">One person.</span> <span class="ph">A whole AI team.</span></span></h1>
+    <p class="sub zh"><span class="ln">Claude 出方案，<span class="ph">Grok Build、</span>Codex、<span class="ph">Antigravity 去执行。</span></span><span class="ln">它们自己交接，<b>你只管拍板。</b></span></p>
+    <p class="sub en"><span class="ln">Claude makes the plan. <span class="ph">Grok Build,</span> Codex and Antigravity do the work.</span><span class="ln">They hand off to each other. <b>You just make the call.</b></span></p>
+    <a class="cta" href="#beta"><span class="zh">内测即将开放</span><span class="en">Beta opening soon</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+
+  <div class="wrap film-wrap">
+    <figure class="film" id="film" data-scene="2">
+      <!-- ▼▼ 录屏替换位 ▼▼
+           下面 .film-stage 里是用代码做的四幕演示动画。等有了真实录屏，把 .film-stage 整块和 .film-bar 整块换成：
+           <video src="bonny-demo.mp4" poster="bonny-poster.jpg" autoplay muted loop playsinline style="display:block;width:100%;border-radius:1.5rem"></video>
+           再删掉页面底部标着 FILM 的那段脚本，并把 figcaption 的说明改掉。 -->
+      <div class="film-stage" role="img" aria-label="演示动画，共四幕：你交代一句话；Claude 定方案，Grok Build 在副本里执行，Claude 审结果；Codex 额度见底时自动换成 Grok Build；最后只需要你拍板。" data-en-aria-label="Demo animation in four scenes: you give one instruction; Claude writes the plan, Grok Build builds it in a copy, Claude reviews the work; when Codex runs low on quota, Grok Build steps in; at the end, only your approval is needed.">
+        <div class="f-mb" aria-hidden="true"><i></i><i></i><i></i><span class="sp"></span><i class="s"></i><i class="s"></i><span class="bn"><b></b></span><span class="ck">14:02</span></div>
+
+        <div class="sc sc1" aria-hidden="true">
+          <div class="cmd">
+            <span class="cmd-ico"><i></i></span>
+            <span class="cmd-txt"><span class="typed zh">给登录页加上验证码</span><span class="typed en">Add a captcha to login</span></span>
+            <span class="cmd-key"><b>↩</b></span>
+          </div>
+          <p class="capn"><small>01 · <span class="zh">交代</span><span class="en">Brief</span></small><b><span class="zh">你，只说一句。</span><span class="en">Say it once.</span></b></p>
+        </div>
+
+        <div class="sc sc2" aria-hidden="true">
+          <div class="rl">
+            <i class="rl-track"></i><i class="rl-baton"></i>
+            <div class="stn s1"><span class="lg"><span class="zh">第一棒</span><span class="en">Leg 1</span></span><span class="av"><b>Cl</b></span><span class="nm">Claude</span><span class="ro"><span class="zh">策划 · 定方案</span><span class="en">Planner · writes the plan</span></span><span class="rl-st"><span class="zh">方案定好了</span><span class="en">Plan ready</span></span></div>
+            <div class="stn s2"><span class="lg"><span class="zh">第二棒</span><span class="en">Leg 2</span></span><span class="av"><b>Gr</b></span><span class="nm">Grok Build</span><span class="ro"><span class="zh">执行 · 在副本里改</span><span class="en">Executor · builds in a copy</span></span><span class="rl-st"><span class="zh">改完了</span><span class="en">Changes done</span></span></div>
+            <div class="stn s3"><span class="lg"><span class="zh">第三棒</span><span class="en">Leg 3</span></span><span class="av"><b>Cl</b></span><span class="nm">Claude</span><span class="ro"><span class="zh">策划 · 审结果</span><span class="en">Planner · reviews the work</span></span><span class="rl-st"><span class="zh">审过了，没问题</span><span class="en">Reviewed. All good.</span></span></div>
+          </div>
+          <p class="capn"><small>02 · <span class="zh">接力</span><span class="en">Relay</span></small><b><span class="zh">它们，自己接力。</span><span class="en">They pass the baton.</span></b></p>
+        </div>
+
+        <div class="sc sc3" aria-hidden="true">
+          <div class="rg">
+            <div class="rg-i"><div class="rg-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="t" cx="60" cy="60" r="50" fill="none" stroke="#2A2A2D" stroke-width="6"/><circle class="v" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" fill="none" stroke="#E8E8ED" stroke-width="6" stroke-linecap="round" stroke-dasharray="194.8 314.2"/></svg><b>62%</b></div><span class="nm">Claude</span><span class="ro"><span class="zh">策划</span><span class="en">Planner</span></span></div>
+            <div class="rg-i low"><div class="rg-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="t" cx="60" cy="60" r="50" fill="none" stroke="#2A2A2D" stroke-width="6"/><circle class="v" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" fill="none" stroke="#636366" stroke-width="6" stroke-linecap="round" stroke-dasharray="18.8 314.2"/></svg><b class="was">38%</b><b class="is">6%</b></div><span class="nm">Codex</span><span class="ro"><span class="zh">执行</span><span class="en">Executor</span></span></div>
+            <div class="rg-i nx"><div class="rg-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="t" cx="60" cy="60" r="50" fill="none" stroke="#2A2A2D" stroke-width="6"/><circle class="v" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" fill="none" stroke="#FFB000" stroke-width="6" stroke-linecap="round" stroke-dasharray="254.5 314.2"/></svg><b>81%</b></div><span class="nm">Grok Build</span><span class="ro"><span class="was"><span class="zh">执行</span><span class="en">Executor</span></span><span class="is"><span class="zh">已接手</span><span class="en">Took over</span></span></span></div>
+            <div class="rg-i"><div class="rg-ring"><svg viewBox="0 0 120 120" width="120" height="120"><circle class="t" cx="60" cy="60" r="50" fill="none" stroke="#2A2A2D" stroke-width="6"/><circle class="v" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" fill="none" stroke="#E8E8ED" stroke-width="6" stroke-linecap="round" stroke-dasharray="314.2 314.2"/></svg><b>100%</b></div><span class="nm">Antigravity</span><span class="ro"><span class="zh">执行</span><span class="en">Executor</span></span></div>
+          </div>
+          <p class="capn"><small>03 · <span class="zh">额度</span><span class="en">Quota</span></small><b><span class="zh">额度见底，自动换人。</span><span class="en">Quota low. Next AI in.</span></b></p>
+        </div>
+
+        <div class="sc sc4" aria-hidden="true">
+          <div class="ok">
+            <div class="ok-card">
+              <div class="ok-main">
+                <span class="ok-from"><i></i><span class="zh">Bonny 叫你了</span><span class="en">Bonny needs you</span></span>
+                <span class="ok-q"><span class="zh">改动没问题，要合并吗？</span><span class="en">Changes look good. Merge?</span></span>
+                <span class="ok-done"><span class="zh">已合并，接着干下一件。</span><span class="en">Merged. On to the next one.</span></span>
+              </div>
+              <span class="ok-btn"><b><span class="zh">拍板</span><span class="en">Approve</span></b></span>
+            </div>
+            <svg class="ok-cur" viewBox="0 0 24 24" width="24" height="24"><path d="M5 3l14 8.2-6.3 1.5L9.6 19z" fill="#F5F5F7" stroke="#0A0A0B" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="capn"><small>04 · <span class="zh">拍板</span><span class="en">Your call</span></small><b><span class="zh">你，只管拍板。</span><span class="en">You make the call.</span></b></p>
+        </div>
+
+        <span class="f-tag" aria-hidden="true"><span class="zh">演示动画</span><span class="en">Demo animation</span></span>
+      </div>
+      <div class="film-bar">
+        <button type="button" class="f-toggle" id="f-toggle" aria-label="暂停动画"><i aria-hidden="true"></i></button>
+        <ol class="f-segs" id="f-segs">
+          <li style="--d:4.4s"><button type="button"><i></i><span class="n">01</span><span class="zh">交代</span><span class="en">Brief</span></button></li>
+          <li style="--d:7.6s" class="on"><button type="button"><i></i><span class="n">02</span><span class="zh">接力</span><span class="en">Relay</span></button></li>
+          <li style="--d:5.8s"><button type="button"><i></i><span class="n">03</span><span class="zh">额度</span><span class="en">Quota</span></button></li>
+          <li style="--d:6.4s"><button type="button"><i></i><span class="n">04</span><span class="zh">拍板</span><span class="en">Approve</span></button></li>
+        </ol>
+        <span class="f-time" id="f-time">00:00 / 00:24</span>
+      </div>
+      <figcaption class="fig"><span class="zh"><span class="ph">这是用代码做的演示动画，不是录屏。</span><span class="ph">界面以实际版本为准。</span></span><span class="en"><span class="ph">This is an animation made in code, not a screen recording.</span> <span class="ph">The real interface may differ.</span></span></figcaption>
+      <!-- ▲▲ 录屏替换位 ▲▲ -->
+    </figure>
+  </div>
+</section>
+
+<!-- ▼▼ 使用数字 ▼▼
+     这三个数字来自作者自己的使用记录（12 月 8 日到 10 日，共三天）。数字有更新时改这里；不想放的话，把这一整个 section 删掉即可。 -->
+<section class="proof">
+  <div class="wrap"><div class="band">
+    <ul class="stats">
+      <li><b>3</b><span class="u"><span class="zh">天</span><span class="en">days</span></span></li>
+      <li><b>131</b><span class="u"><span class="zh">件任务</span><span class="en">tasks</span></span></li>
+      <li><b>121</b><span class="u"><span class="zh">件完成</span><span class="en">completed</span></span></li>
+    </ul>
+    <p class="fig"><span class="zh">作者自己的使用记录，<span class="ph">12 月 8 日到 10 日。</span></span><span class="en">The author’s own usage log, <span class="ph">Dec 8 to 10.</span></span></p>
+  </div></div>
+</section>
+<!-- ▲▲ 使用数字 ▲▲ -->
+
+<section class="then pad">
+  <div class="wrap">
+    <p class="eye"><span class="zh">以前</span><span class="en">Before</span></p>
+    <h2><span class="zh">你给 AI 传话。</span><span class="en">You were the messenger.</span></h2>
+    <p class="lede zh"><span class="ph">复制方案，粘贴给执行方。</span><span class="ph">复制报告，再粘贴回去。</span></p>
+    <p class="lede en"><span class="ph">Copy the plan, paste it to the executor.</span> <span class="ph">Copy the report, paste it back.</span></p>
+  </div>
+  <div class="keys" aria-hidden="true"><div class="keys-track"><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">等</span><span class="en">wait</span></span><span class="key">⌘ C</span><span class="key">⌘ Tab</span><span class="key">⌘ V</span><span class="key w"><span class="zh">再来一遍</span><span class="en">do it again</span></span></div></div>
+</section>
+
+<section class="now pad">
+  <div class="wrap">
+    <p class="eye"><span class="zh">现在</span><span class="en">Now</span></p>
+    <h2><span class="zh"><span class="ph">你只按</span><span class="ph">一个键。</span></span><span class="en">You press one key.</span></h2>
+    <p class="lede"><span class="zh">中间的传话，Bonny 全包了。</span><span class="en">Bonny carries every message in between.</span></p>
+    <div class="keybed"><button class="bigkey" type="button" aria-label="拍板，演示按键，可以按一下" data-en-aria-label="Approve. A demo key you can press."><span class="zh">拍板</span><span class="en">Approve</span></button></div>
+  </div>
+</section>
+
+<section class="relay pad" id="relay">
+  <div class="wrap">
+    <p class="eye"><span class="zh">接力</span><span class="en">The relay</span></p>
+    <h2><span class="zh"><span class="ph">四棒，</span><span class="ph">跑完一件事。</span></span><span class="en"><span class="ph">Four legs.</span> <span class="ph">One finished job.</span></span></h2>
+    <div class="legs-wrap"><ol class="legs">
+      <li><span class="num">1</span><span class="lg"><span class="zh">第一棒</span><span class="en">Leg 1</span></span><h3><span class="zh">定方案</span><span class="en">Plan</span></h3><p><span class="zh">Claude 当策划</span><span class="en">Claude is the planner</span></p></li>
+      <li><span class="num">2</span><span class="lg"><span class="zh">第二棒</span><span class="en">Leg 2</span></span><h3><span class="zh">动手干</span><span class="en">Build</span></h3><p><span class="zh"><span class="ph">Grok Build</span> <span class="ph">等执行方接手</span></span><span class="en">Grok Build or another executor takes over</span></p></li>
+      <li><span class="num">3</span><span class="lg"><span class="zh">第三棒</span><span class="en">Leg 3</span></span><h3><span class="zh">审结果</span><span class="en">Review</span></h3><p><span class="zh">报告自动交回 Claude</span><span class="en">The report goes straight back to Claude</span></p></li>
+      <li class="you"><span class="num">4</span><span class="lg"><span class="zh">最后一棒</span><span class="en">Final leg</span></span><h3><span class="zh">拍板</span><span class="en">Your call</span></h3><p><span class="zh">只有这一棒需要你</span><span class="en">The only leg that needs you</span></p></li>
+    </ol></div>
+    <p class="legs-foot"><span class="zh">每一次交接，都由 <b>Bonny</b> 完成。</span><span class="en">Every handoff is done by <b>Bonny</b>.</span></p>
+  </div>
+</section>
+
+<section class="away pad">
+  <div class="wrap">
+    <h2><span class="zh">去忙别的。<span class="dim"><span class="ph">该你拍板时，</span><span class="ph">它会叫你。</span></span></span><span class="en"><span class="ph">Go do</span> <span class="ph">something else.</span><span class="dim"><span class="ph">It calls you</span> <span class="ph">when it needs you.</span></span></span></h2>
+    <div class="toast" aria-hidden="true">
+      <span class="ti"><i></i></span>
+      <span class="tt"><b>Bonny</b><span class="tm"><span class="zh"><span class="ph">Grok Build 改完，</span><span class="ph">Claude 审过。</span><span class="ph">要合并吗？</span></span><span class="en"><span class="ph">Grok Build finished.</span> <span class="ph">Claude reviewed it. Merge?</span></span></span></span>
+      <small><span class="zh">现在</span><span class="en">now</span></small>
+    </div>
+    <p class="fig"><span class="zh">示意图</span><span class="en">Illustration</span></p>
+  </div>
+</section>
+
+<section class="quota pad" id="quota">
+  <div class="wrap">
+    <p class="eye"><span class="zh">额度</span><span class="en">Quota</span></p>
+    <h2><span class="zh"><span class="ph">订阅的</span><span class="ph">每一分额度，</span><span class="ph">都别浪费。</span></span><span class="en"><span class="ph">Use every bit of</span> <span class="ph">quota you pay for.</span></span></h2>
+    <p class="lede zh"><span class="ph">各家还剩多少、何时恢复，一眼看清。</span><span class="ph">谁快用完了，自动换人。</span></p>
+    <p class="lede en"><span class="ph">See what is left on each plan and when it resets.</span> <span class="ph">When one runs low, the next takes over.</span></p>
+    <div class="board" aria-hidden="true">
+      <div class="row"><span class="b-nm">Claude<small><span class="zh">策划</span><span class="en">Planner</span></small></span><span class="b-bar"><i style="width:62%"></i></span><span class="b-pct">62<small>%</small></span><span class="b-note"><span class="zh">3 小时后恢复</span><span class="en">Resets in 3 hours</span></span></div>
+      <div class="row low"><span class="b-nm">Codex<small><span class="zh">执行</span><span class="en">Executor</span></small></span><span class="b-bar"><i style="width:6%"></i></span><span class="b-pct">6<small>%</small></span><span class="b-note"><span class="tag"><span class="zh">快用完</span><span class="en">Low</span></span><span class="zh">明早恢复</span><span class="en">Resets tomorrow</span></span></div>
+      <div class="row took"><span class="b-nm">Grok Build<small><span class="zh">执行 · 已接手</span><span class="en">Executor · took over</span></small></span><span class="b-bar"><i style="width:81%"></i></span><span class="b-pct">81<small>%</small></span><span class="b-note"><span class="zh">替 Codex 接着干</span><span class="en">Covering for Codex</span></span></div>
+      <div class="row"><span class="b-nm">Antigravity<small><span class="zh">执行</span><span class="en">Executor</span></small></span><span class="b-bar"><i style="width:100%"></i></span><span class="b-pct">100<small>%</small></span><span class="b-note"><span class="zh">待命</span><span class="en">Standing by</span></span></div>
+    </div>
+    <p class="fig"><span class="zh">示意图，数字是示例数据。</span><span class="en">Illustration. The numbers are sample data.</span></p>
+  </div>
+</section>
+
+<section class="also" id="more">
+  <div class="wrap"><div class="band">
+    <ul class="also-l">
+      <li class="also-h"><span class="zh">还有</span><span class="en">Also inside</span></li>
+      <li><span class="zh">项目副本</span><span class="en">Project copies</span></li>
+      <li><span class="zh">定时任务</span><span class="en">Scheduled tasks</span></li>
+      <li><span class="zh">每个项目一页</span><span class="en">A page per project</span></li>
+      <li><span class="zh">自有 API 连接</span><span class="en">Bring your own API</span></li>
+      <li><span class="zh">内置浏览器</span><span class="en">Built-in browser</span></li>
+      <li><span class="zh">一组 Mac 小工具</span><span class="en">Mac utilities</span></li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="why pad" id="author">
+  <div class="wrap">
+    <blockquote>
+      <p class="q zh"><span class="ph">我的主业是</span><span class="ph">写网络小说，</span><span class="ph">每天都要更新。</span></p>
+      <p class="q en"><span class="ph"><span class="ph">I write web novels</span> <span class="ph">for a living.</span></span> <span class="ph"><span class="ph">A new chapter is due</span> <span class="ph">every day.</span></span></p>
+      <div class="body zh">
+        <p>做软件的时间，是从写书的间隙里挤出来的。我不想把它花在给 AI 传话上：方案复制过去，报告复制回来，一件事来回好几趟。</p>
+        <p>于是有了 Bonny。Claude 出方案，执行方去动手，我只在该拍板的时候看一眼。现在我做软件，用的就是它。</p>
+      </div>
+      <div class="body en">
+        <p>The time I get for software is whatever is left between chapters. I didn’t want to spend it carrying messages between AIs: paste the plan over, paste the report back, over and over.</p>
+        <p>So I built Bonny. Claude plans, an executor builds, and I only look up when it’s my call. It’s how I make my software now.</p>
+      </div>
+      <!-- ▼▼ 署名位 ▼▼ 想署名的话，把下面两处“Bonny 的作者 / The author of Bonny”换成你的名字或笔名。 -->
+      <footer><span class="zh">Bonny 的作者</span><span class="en">The author of Bonny</span></footer>
+      <!-- ▲▲ 署名位 ▲▲ -->
+    </blockquote>
+  </div>
+</section>
+
+<section class="beta pad" id="beta">
+  <div class="wrap"><div class="fin">
+    <span class="fin-ico" aria-hidden="true"><i></i></span>
+    <h2><span class="zh">内测即将开放。</span><span class="en">Beta opening soon.</span></h2>
+    <p class="beta-p zh"><span class="ph">现在还没有公开的安装包。</span><span class="ph">开放之后，在这里留下邮箱就能登记。</span></p>
+    <p class="beta-p en"><span class="ph">There is no public build yet.</span> <span class="ph">When the beta opens, leave your email here to get on the list.</span></p>
+    <!-- ▼▼ 内测登记接通位 ▼▼
+         这个邮箱登记框现在是关着的：输入框和按钮都被 disabled，没有接任何服务，不会收集也不会发送任何信息。
+         选定收集邮箱的表单服务之后，按三步接通：
+         1. 给下面的 form 加上 action="表单服务给的网址" method="post"；
+         2. 去掉 fieldset 上的 disabled；
+         3. 把 .wl-note 里“还没有接通”的两句说明改掉，并补上隐私说明。
+         接通后，可以把顶栏和开场按钮的文字从“内测即将开放”改成“登记内测”。 -->
+    <form class="wl" id="waitlist" novalidate>
+      <fieldset disabled>
+        <div class="wl-row">
+          <input type="email" name="email" autocomplete="email" placeholder="你的邮箱" data-en-placeholder="Your email" aria-label="邮箱" data-en-aria-label="Email">
+          <button type="submit"><span class="zh">登记内测</span><span class="en">Join the list</span></button>
+        </div>
+      </fieldset>
+      <p class="wl-note"><span class="zh">登记入口还没有接通，现在不会收集任何信息。</span><span class="en">Sign-up is not live yet. Nothing is collected here.</span></p>
+    </form>
+    <!-- ▲▲ 内测登记接通位 ▲▲ -->
+    <p class="meta">Bonny 0.2.0 · <span class="zh">仅支持 macOS</span><span class="en">macOS only</span></p>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Bonny</b><span class="zh">住在 Mac 菜单栏里的 AI 接力工具</span><span class="en">An AI relay tool that lives in your Mac menu bar</span></p>
+    <p class="zh">本页的界面图和动画都是示意，不是真实截图或录屏。Claude、Codex、Antigravity、Grok 等名称属于各自的所有者，这里只用来说明 Bonny 能和哪些工具配合。Bonny 是独立开发的工具，与这些公司没有合作或隶属关系。</p>
+    <p class="en">The interface images and the animation on this page are illustrations, not real screenshots or recordings. Claude, Codex, Antigravity, Grok and other names belong to their respective owners and are used here only to describe which tools Bonny works with. Bonny is an independent tool and is not affiliated with or endorsed by these companies.</p>
+    <p>© 2026 Bonny</p>
+  </div>
+</footer>
+
+<script>
+/* 页内跳转 */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  var id=a.getAttribute('href').slice(1),el=document.getElementById(id);
+  if(!el)return;
+  e.preventDefault();
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  try{history.replaceState(null,'','#'+id)}catch(_){}
+});
+/* 内测登记框：没有接通表单服务（form 上没有 action）时，什么都不提交。 */
+(function(){
+  var f=document.getElementById('waitlist');
+  if(f)f.addEventListener('submit',function(e){if(!f.getAttribute('action'))e.preventDefault();});
+})();
+</script>
+
+<script>
+/* LANG：中英文切换。页面里中文写在 .zh，英文写在 .en；这里只负责切换 html 的 lang、记住选择，以及换掉几处属性里的文字。 */
+(function(){
+  var root=document.documentElement,btn=document.getElementById('lang');
+  var ATTRS=['aria-label','placeholder'],items=[],i,j,els,a;
+  for(i=0;i<ATTRS.length;i++){
+    a=ATTRS[i];
+    els=document.querySelectorAll('[data-en-'+a+']');
+    for(j=0;j<els.length;j++)items.push({el:els[j],attr:a,zh:els[j].getAttribute(a),en:els[j].getAttribute('data-en-'+a)});
+  }
+  var tz=root.getAttribute('data-title-zh'),te=root.getAttribute('data-title-en');
+  function apply(en){
+    root.lang=en?'en':'zh-CN';
+    for(var k=0;k<items.length;k++)items[k].el.setAttribute(items[k].attr,en?items[k].en:items[k].zh);
+    if(tz&&te)document.title=en?te:tz;
+    try{document.dispatchEvent(new Event('bonnylang'))}catch(_){}
+  }
+  apply(root.lang==='en');
+  if(btn)btn.addEventListener('click',function(){
+    var en=root.lang!=='en';
+    apply(en);
+    try{localStorage.setItem('bonny-lang',en?'en':'zh')}catch(_){}
+  });
+})();
+</script>
+
+<script>
+/* FILM：四幕演示动画的播放控制。换成真实录屏后，这一整段可以删掉。 */
+(function(){
+  var film=document.getElementById('film');
+  if(!film)return;
+  var segs=film.querySelectorAll('#f-segs li');
+  var timeEl=document.getElementById('f-time');
+  var toggle=document.getElementById('f-toggle');
+  var D=[4400,7600,5800,6400],n=D.length,total=0,k;
+  for(k=0;k<n;k++)total+=D[k];
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var cur=1,t=0,paused=false,onscreen=true;
+  function fmt(ms){var s=Math.floor(ms/1000);return '00:'+(s<10?'0':'')+s;}
+  function paint(){
+    if(!timeEl)return;
+    var before=0;for(var j=0;j<cur;j++)before+=D[j];
+    timeEl.textContent=fmt(before+t)+' / '+fmt(total);
+  }
+  function show(i){
+    cur=i;t=0;
+    film.setAttribute('data-scene','0');
+    for(var j=0;j<n;j++)segs[j].className='';
+    void film.offsetWidth;
+    film.setAttribute('data-scene',String(i+1));
+    for(j=0;j<n;j++)segs[j].className=j<i?'done':(j===i?'on':'');
+    paint();
+  }
+  function label(){
+    if(!toggle)return;
+    var en=document.documentElement.lang==='en';
+    toggle.setAttribute('aria-label',paused?(en?'Play animation':'继续播放动画'):(en?'Pause animation':'暂停动画'));
+  }
+  function setPaused(p){
+    paused=p;
+    film.classList.toggle('paused',p);
+    label();
+  }
+  document.addEventListener('bonnylang',label);
+  label();
+  for(k=0;k<n;k++){
+    (function(i){
+      segs[i].querySelector('button').addEventListener('click',function(){
+        if(!reduce)setPaused(false);
+        show(i);
+      });
+    })(k);
+  }
+  if(reduce){film.classList.add('still');return;}
+  if(toggle)toggle.addEventListener('click',function(){setPaused(!paused);});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){
+      onscreen=es[0].isIntersecting;
+      film.classList.toggle('paused',paused||!onscreen);
+    },{threshold:.15}).observe(film);
+  }
+  show(0);
+  setInterval(function(){
+    if(paused||!onscreen||document.hidden)return;
+    t+=200;
+    if(t>=D[cur])show((cur+1)%n);else paint();
+  },200);
+})();
+</script>
+
+<script>
+/* REVEAL：往下滚时，每一屏的内容慢慢浮上来。系统开了“减弱动态效果”、浏览器太旧或脚本出错时，内容直接显示，什么都不藏。 */
+(function(){
+  var SEL='.stats li,.proof .fig,.then .eye,.then h2,.then .lede,.keys,.now .eye,.now h2,.now .lede,.keybed,.relay .eye,.relay h2,.legs-wrap,.legs-foot,.away h2,.toast,.away .fig,.quota .eye,.quota h2,.quota .lede,.board,.quota .fig,.also-l,.why .q,.why .body,.why footer,.fin';
+  var els=[],i,io=null,seen=false;
+  function clear(e){e.classList.remove('rv');e.classList.remove('in');e.style.transitionDelay='';}
+  function bail(){try{if(io)io.disconnect();}catch(_){}for(var k=0;k<els.length;k++)clear(els[k]);els=[];}
+  try{
+    if(!('IntersectionObserver' in window)||!document.documentElement.classList)return;
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var list=document.querySelectorAll(SEL);
+    for(i=0;i<list.length;i++)els.push(list[i]);
+    io=new IntersectionObserver(function(es){
+      var n=0;seen=true;
+      for(var k=0;k<es.length;k++){
+        if(!es[k].isIntersecting)continue;
+        (function(e,d){
+          io.unobserve(e);
+          e.style.transitionDelay=d+'ms';
+          e.classList.add('in');
+          setTimeout(function(){clear(e);},1400+d);
+        })(es[k].target,Math.min(n++,4)*90);
+      }
+    },{rootMargin:'0px 0px -8% 0px',threshold:0});
+    for(i=0;i<els.length;i++){els[i].classList.add('rv');io.observe(els[i]);}
+    /* 浏览器一直没有回报位置时，不再等，全部直接显示。 */
+    setTimeout(function(){if(!seen)bail();},1500);
+  }catch(_){bail();}
+})();
+</script>
+</body>
+</html>
